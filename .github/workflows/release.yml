@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app
+
+      - name: Build release
+        run: cargo build --release
+
+      - name: Run tests
+        run: cargo test
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        working-directory: .
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\DeskLivre.iss
+
+      - name: Build portable zip
+        working-directory: .
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item app\README.md, LICENSE dist
+          Copy-Item app\target\release\desk-livre.exe dist
+          Compress-Archive -Path dist\desk-livre.exe, dist\README.md, dist\LICENSE `
+            -DestinationPath "dist\DeskLivre-${{ github.ref_name }}-portable.zip" -Force
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*-setup.exe
+            dist/*-portable.zip
+          generate_release_notes: true

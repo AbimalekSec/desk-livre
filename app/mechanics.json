@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "note": "Values with a source were read from the original AnyDesk program after unpacking its loader (see MECHANICS.md). Entries marked estimated are our own design decisions.",
+  "values": [
+    {
+      "name": "session time limit",
+      "group": "session",
+      "value": "none",
+      "source": "person's request; the original license block also has ad.license.info.session_timeout=0 (inner image 0x113389e0)"
+    },
+    {
+      "name": "concurrent sessions",
+      "group": "session",
+      "value": 1,
+      "estimated": true
+    },
+    {
+      "name": "default port",
+      "group": "connection",
+      "value": 7070,
+      "estimated": true,
+      "source": "our choice; the original defaults to an OS-assigned AnyNet port (ad.anynet.listen_port=0)"
+    },
+    {
+      "name": "discovery port",
+      "group": "connection",
+      "value": 50001,
+      "source": "original: ad.discovery.multicast_port=50001 (inner image 0x113994d8)"
+    },
+    {
+      "name": "discovery multicast ip",
+      "group": "connection",
+      "value": "239.255.102.18",
+      "source": "original: ad.discovery.multicast_ip (inner image 0x113994d8)"
+    },
+    {
+      "name": "discovery repeat interval ms",
+      "group": "connection",
+      "value": 1000,
+      "source": "original: ad.discovery.repeat_interval (inner image 0x113994d8)"
+    },
+    {
+      "name": "discovery repeat limit",
+      "group": "connection",
+      "value": 10,
+      "source": "original: ad.discovery.repeat_limit (inner image 0x113994d8)"
+    },
+    {
+      "name": "discovery buffer interval ms",
+      "group": "connection",
+      "value": 5000,
+      "source": "original: ad.discovery.buffer_interval (inner image 0x113994d8)"
+    },
+    {
+      "name": "discovery port range",
+      "group": "connection",
+      "value": 3,
+      "source": "original: ad.discovery.port_range (inner image 0x113994d8)"
+    },
+    {
+      "name": "desk address digits",
+      "group": "connection",
+      "value": 9,
+      "estimated": true
+    },
+    {
+      "name": "capture fps",
+      "group": "display",
+      "value": 60,
+      "source": "original: ad.image.target_fps=60 (inner image 0x113994d8, read by FUN_10646a70 at 0x10646c26)"
+    },
+    {
+      "name": "frame interval ms",
+      "group": "display",
+      "value": 16,
+      "source": "derived from capture fps (1000/60)"
+    },
+    {
+      "name": "jpeg quality low",
+      "group": "display",
+      "value": 45,
+      "estimated": true
+    },
+    {
+      "name": "jpeg quality medium",
+      "group": "display",
+      "value": 65,
+      "estimated": true
+    },
+    {
+      "name": "jpeg quality high",
+      "group": "display",
+      "value": 80,
+      "estimated": true
+    },
+    {
+      "name": "max frame width low",
+      "group": "display",
+      "value": 1280,
+      "estimated": true
+    },
+    {
+      "name": "max frame width medium",
+      "group": "display",
+      "value": 1920,
+      "estimated": true
+    },
+    {
+      "name": "max frame width high",
+      "group": "display",
+      "value": 2560,
+      "estimated": true
+    },
+    {
+      "name": "quality preset default",
+      "group": "display",
+      "value": 0,
+      "source": "original: ad.image.quality_preset=0 (inner image 0x113994d8, key at 0x119e6110)"
+    },
+    {
+      "name": "quality adaptive default",
+      "group": "display",
+      "value": true,
+      "source": "original: ad.image.quality_adaptive=true (inner image 0x113994d8)"
+    },
+    {
+      "name": "jpeg subsampling low",
+      "group": "display",
+      "value": "4:2:0",
+      "source": "original: FUN_109da850 @ 0x109da850 maps quality descriptor 0 to the string at 0x119fde54"
+    },
+    {
+      "name": "jpeg subsampling medium and high",
+      "group": "display",
+      "value": "4:4:4",
+      "source": "original: FUN_109da850 @ 0x109da850 maps quality descriptor 1 to the string at 0x119fde84"
+    },
+    {
+      "name": "adaptive quality needs session switch",
+      "group": "display",
+      "value": true,
+      "source": "original: FUN_1096e440 @ 0x1096e440 ANDs ad.image.quality_adaptive (0x119f87e0) with ad.session.quality_adaptive (0x119f87fc)"
+    },
+    {
+      "name": "adaptive quality downshift bytes",
+      "group": "display",
+      "value": 260000,
+      "estimated": true
+    },
+    {
+      "name": "adaptive quality upshift bytes",
+      "group": "display",
+      "value": 90000,
+      "estimated": true
+    },
+    {
+      "name": "file chunk bytes",
+      "group": "transfer",
+      "value": 65536,
+      "estimated": true
+    },
+    {
+      "name": "password auth",
+      "group": "security",
+      "value": "sha256 challenge-response",
+      "estimated": true
+    },
+    {
+      "name": "auth salt bytes",
+      "group": "security",
+      "value": 8,
+      "source": "original: FUN_106888f0 @ 0x106888f0 requests 8 bytes for ad.anynet.token_salt"
+    },
+    {
+      "name": "incoming accept timeout seconds",
+      "group": "security",
+      "value": 45,
+      "estimated": true
+    },
+    {
+      "name": "clipboard sync default",
+      "group": "transfer",
+      "value": true,
+      "source": "original: ad.session.sync_clipbrd=true (inner image 0x113994d8, key at 0x119f86ec)"
+    },
+    {
+      "name": "session recording format",
+      "group": "session",
+      "value": "JPEG frame sequence",
+      "source": "app/src/mechanics.rs (RECORDING_FORMAT) - saved by the viewer's Gravar button"
+    },
+    {
+      "name": "recordings folder",
+      "group": "session",
+      "value": "gravacoes",
+      "source": "app/src/mechanics.rs (RECORDING_DIR) - under the app's config folder"
+    },
+    {
+      "name": "default shared monitor",
+      "group": "display",
+      "value": 0,
+      "estimated": true
+    },
+    {
+      "name": "idle auto-disconnect seconds (original, not adopted)",
+      "group": "session",
+      "value": 600,
+      "source": "original: ad.security.auto_disconnect.timeout=600 (inner image 0x113994d8, key at 0x119a9934); not adopted because the person asked for no time limit"
+    },
+    {
+      "name": "trial duration days (original, not adopted)",
+      "group": "session",
+      "value": 14,
+      "source": "original: ad.license.register.trial_duration=14 (inner image 0x113389e0); Desk Livre is free with no trial"
+    },
+    {
+      "name": "address book items per page",
+      "group": "interface",
+      "value": 10,
+      "source": "original: ad.abook.items_per_page=10 (inner image 0x113994d8)"
+    },
+    {
+      "name": "keep accept after close",
+      "group": "connection",
+      "value": false,
+      "source": "original: ad.session.keep_accept_after_close=0 (key at 0x119a88a4, read by sub_106861c0 at 0x10686458)"
+    },
+    {
+      "name": "chat enabled default",
+      "group": "session",
+      "value": true,
+      "source": "original: ad.features.session.chat=true (key at 0x119a85bc)"
+    },
+    {
+      "name": "file manager enabled default",
+      "group": "session",
+      "value": true,
+      "source": "original: ad.features.file_manager=true (key at 0x119a4de8)"
+    },
+    {
+      "name": "screen recording enabled default",
+      "group": "session",
+      "value": true,
+      "source": "original: ad.features.screen_recording=true (key at 0x119a3274)"
+    },
+    {
+      "name": "monitor switch timeout ms",
+      "group": "display",
+      "value": 750,
+      "source": "original: ad.session.timeout.monitor_switch=750 (key at 0x119f8604)"
+    },
+    {
+      "name": "monitor switch after mouse ms",
+      "group": "display",
+      "value": 5000,
+      "source": "original: ad.session.timeout.monitor_switch.after_mouse=5000 (key at 0x119f85d4)"
+    },
+    {
+      "name": "monitor switch after focus ms",
+      "group": "display",
+      "value": 3000,
+      "source": "original: ad.session.timeout.monitor_switch.after_focus=3000 (key at 0x119f8644)"
+    },
+    {
+      "name": "clipboard files sync default",
+      "group": "transfer",
+      "value": true,
+      "source": "original: ad.session.sync_clipbrd_files=true (key at 0x119f86cc, read by sub_104b1a60 at 0x10962a7e)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Build output
+app/target/
+dist/
+
+# Craft Anything investigation artifacts (kept local, not published)
+capture/
+checks/
+inbox/
+investigation.cany/
+pinned/
+reference/
+feed.json
+usage.json
+craft.json
+build-activity.log
