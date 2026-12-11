@@ -33,7 +33,14 @@ Requisitos: Windows 10/11 e Rust (edição 2021).
 Com o [Inno Setup 6](https://jrsoftware.org/isinfo.php) instalado, na raiz:
 
 ```powershell
-ISCC.exe installer\DeskLivre.iss   # gera dist\DeskLivre-0.1.0-setup.exe
+powershell -ExecutionPolicy Bypass -File scripts\build-release.ps1
+```
+
+Isso roda os testes, compila o release e gera em `dist/` o instalador
+(`DeskLivre-0.1.0-setup.exe`) e o zip portátil. Para gerar só o instalador:
+
+```powershell
+ISCC.exe installer\DeskLivre.iss
 ```
 
 ## Estrutura
